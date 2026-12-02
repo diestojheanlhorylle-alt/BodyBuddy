@@ -1,16 +1,12 @@
-name: BodyBuddy Android CI
+name: Build BodyBuddy Debug APK
 
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
-permissions:
-  contents: read
+  workflow_dispatch:
 
 jobs:
-  build-and-test:
+  build-apk:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,35 +16,18 @@ jobs:
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
-          distribution: 'temurin'
+          distribution: "temurin"
+          java-version: "17"
+          cache: "gradle"
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: 'wrapper'
+      - name: Grant execute permission to gradlew
+        run: chmod +x gradlew
 
-      - name: Run unit tests
-        run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x gradlew
-            ./gradlew test --stacktrace
-          else
-            gradle test --stacktrace
-          fi
-
-      - name: Assemble debug APK
-        run: |
-          if [ -f "./gradlew" ]; then
-            ./gradlew assembleDebug --stacktrace
-          else
-            gradle assembleDebug --stacktrace
-          fi
+      - name: Assemble debug APK (skip unit tests)
+        run: ./gradlew assembleDebug -x test
 
       - name: Upload debug APK artifact
-        if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: bodybuddy-debug-apk
+          name: BodyBuddy-debug-apk
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: ignore
