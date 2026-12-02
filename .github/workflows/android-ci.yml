@@ -23,7 +23,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Build debug APK
-        run: gradle assembleDebug -x test --stacktrace
+        run: gradle assembleDebug -x test --no-configuration-cache --info
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
