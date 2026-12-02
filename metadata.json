@@ -1,0 +1,6 @@
+{
+  "name": "BodyBuddy",
+  "description": "Interactive human anatomy explorer, searchable 10-system study guide with mastery tracking, and classification challenge lab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

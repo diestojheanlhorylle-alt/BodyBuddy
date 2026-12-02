@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">BodyBuddy</string>
+    <string name="tab_explorer">Explorer</string>
+    <string name="tab_study_guide">Study Guide</string>
+    <string name="tab_challenge_lab">Challenge Lab</string>
+    <string name="explorer_title">Anatomy Explorer</string>
+    <string name="explorer_subtitle">Toggle anatomical layers and tap any organ to inspect tissues &amp; clinical pearls</string>
+    <string name="study_guide_title">Systems Study Guide</string>
+    <string name="study_guide_subtitle">10 major systems grouped by physiological mission</string>
+    <string name="challenge_lab_title">Classification Lab</string>
+    <string name="challenge_lab_subtitle">Drag or tap to classify organs, tissues &amp; feedback loops</string>
+    <string name="search_systems_hint">Search systems, organs, or tissues…</string>
+</resources>
